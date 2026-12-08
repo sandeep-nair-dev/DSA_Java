@@ -4,12 +4,25 @@ import com.sandeep.java_dsa.NeetCode150.Model.TreeNode;
 import com.sandeep.java_dsa.Solution;
 
 public class P59_BinaryTreeMaximumPathSum {
-    private void dfs()
-
-    private int maxPathSum(TreeNode root) {
+    private int dfs(TreeNode root, int[] res){
         if(root==null) return 0;
 
-        return Math.max(maxPathSum(root.left), maxPathSum(root.right));
+        int lmax = dfs(root.left, res);
+        int rmax = dfs(root.right, res);
+        lmax = Math.max(lmax,0);
+        rmax = Math.max(rmax,0);
+
+        // checking if without split we get the max sum
+        res[0] = Math.max(res[0], lmax+rmax+root.val);
+
+        //returning values without split
+        return root.val + Math.max(lmax, rmax);
+    }
+
+    private int maxPathSum(TreeNode root) {
+        int[] res = new int[]{root.val};
+        dfs(root,res);
+        return res[0];
     }
 
     public static void main(String[] args) {
