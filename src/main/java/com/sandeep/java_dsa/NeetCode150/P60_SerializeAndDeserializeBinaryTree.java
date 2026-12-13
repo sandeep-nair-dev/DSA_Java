@@ -1,6 +1,7 @@
 package com.sandeep.java_dsa.NeetCode150;
 
 import com.sandeep.java_dsa.NeetCode150.Model.TreeNode;
+import com.sun.source.tree.Tree;
 
 import java.util.LinkedList;
 import java.util.Queue;
@@ -16,24 +17,22 @@ public class P60_SerializeAndDeserializeBinaryTree {
         StringBuilder encode = new StringBuilder();
         Queue<TreeNode> queue = new LinkedList<>();
         queue.add(root);
+        encode.append(root.val).append(delimiter);
         while (!queue.isEmpty()){
-            int size = queue.size();
-            while (size>0){
                 TreeNode node = queue.poll();
-                encode.append(node.val).append(delimiter);
                 if(node.left!=null){
+                    encode.append(node.left.val).append(delimiter);
                     queue.add(node.left);
                 }else{
                     encode.append(nulls).append(delimiter);
                 }
 
                 if(node.right!=null){
+                    encode.append(node.right.val).append(delimiter);
                     queue.add(node.right);
                 }else{
                     encode.append(nulls).append(delimiter);
                 }
-                size--;
-            }
         }
         return encode.toString();
     }
@@ -44,6 +43,7 @@ public class P60_SerializeAndDeserializeBinaryTree {
         TreeNode curr=dummy;
         int i=0, j=0;
         boolean isleft=false;
+        Queue<TreeNode> q = new LinkedList<>();
         while (j<data.length()){
             while (data.charAt(j)!=delimiter){
                 j++;
@@ -54,12 +54,14 @@ public class P60_SerializeAndDeserializeBinaryTree {
                 newNode=null;
             }else{
                 newNode = new TreeNode(Integer.parseInt(temp));
+                q.add(newNode);
             }
             if(isleft){
                 curr.left=newNode;
                 isleft=false;
             }else{
                 curr.right=newNode;
+                curr=q.poll();
                 isleft=true;
             }
             i=j+1;
@@ -171,6 +173,9 @@ public class P60_SerializeAndDeserializeBinaryTree {
             System.out.println("Actual:     " + reserialized);
 
             System.out.println("Passed:     " + serialized.equals(reserialized));
+//            TreeNode.printTree(deserialized);
+
         }
+
     }
 }
